@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas Graphical Arts</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f2f2; margin: 0; padding: 20px; text-align: center; }
+  h1 { margin-bottom: 20px; }
+  .gallery { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+  figure { margin: 0; background: #fff; padding: 10px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+  canvas { display: block; border: 1px solid #333; }
+  figcaption { margin-top: 8px; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>My Canvas Graphical Arts</h1>
+<div class="gallery">
+  <figure><canvas id="art1" width="200" height="200"></canvas><figcaption>1. Sunset</figcaption></figure>
+  <figure><canvas id="art2" width="200" height="200"></canvas><figcaption>2. Little House</figcaption></figure>
+  <figure><canvas id="art3" width="200" height="200"></canvas><figcaption>3. Rainbow</figcaption></figure>
+  <figure><canvas id="art4" width="200" height="200"></canvas><figcaption>4. Night Sky</figcaption></figure>
+  <figure><canvas id="art5" width="200" height="200"></canvas><figcaption>5. Color Spiral</figcaption></figure>
+  <figure><canvas id="art6" width="200" height="200"></canvas><figcaption>6. Flower</figcaption></figure>
+  <figure><canvas id="art7" width="200" height="200"></canvas><figcaption>7. Sailboat</figcaption></figure>
+  <figure><canvas id="art8" width="200" height="200"></canvas><figcaption>8. Robot</figcaption></figure>
+</div>
+
+<script>
+function getCtx(id) { return document.getElementById(id).getContext("2d"); }
+
+/* 1. SUNSET */
+(function () {
+  const c = getCtx("art1");
+  const sky = c.createLinearGradient(0, 0, 0, 120);
+  sky.addColorStop(0, "#2b1055");
+  sky.addColorStop(0.5, "#ff6b6b");
+  sky.addColorStop(1, "#ffd166");
+  c.fillStyle = sky; c.fillRect(0, 0, 200, 120);
+  // sun
+  c.fillStyle = "#fff3b0";
+  c.beginPath(); c.arc(100, 115, 40, Math.PI, 0); c.fill();
+  // sea
+  const sea = c.createLinearGradient(0, 120, 0, 200);
+  sea.addColorStop(0, "#1d3557"); sea.addColorStop(1, "#0b1d33");
+  c.fillStyle = sea; c.fillRect(0, 120, 200, 80);
+  // reflection
+  c.strokeStyle = "#ffd166"; c.lineWidth = 2;
+  for (let i = 0; i < 6; i++) {
+    const w = 50 - i * 7;
+    c.beginPath(); c.moveTo(100 - w, 128 + i * 11); c.lineTo(100 + w, 128 + i * 11); c.stroke();
+  }
+})();
+
+/* 2. LITTLE HOUSE */
+(function () {
+  const c = getCtx("art2");
+  c.fillStyle = "#8ecae6"; c.fillRect(0, 0, 200, 200);
+  c.fillStyle = "#70c16b"; c.fillRect(0, 140, 200, 60);
+  // sun
+  c.fillStyle = "#ffd60a"; c.beginPath(); c.arc(170, 30, 18, 0, Math.PI * 2); c.fill();
+  // house body
+  c.fillStyle = "#f4a261"; c.fillRect(50, 90, 80, 60);
+  // roof
+  c.fillStyle = "#9b2226";
+  c.beginPath(); c.moveTo(40, 90); c.lineTo(90, 50); c.lineTo(140, 90); c.closePath(); c.fill();
+  // door
+  c.fillStyle = "#5c3d2e"; c.fillRect(80, 115, 20, 35);
+  c.fillStyle = "#ffd60a"; c.beginPath(); c.arc(96, 133, 2, 0, Math.PI * 2); c.fill();
+  // window
+  c.fillStyle = "#caf0f8"; c.fillRect(58, 102, 18, 18);
+  c.strokeStyle = "#333"; c.lineWidth = 1.5; c.strokeRect(58, 102, 18, 18);
+  c.beginPath(); c.moveTo(67, 102); c.lineTo(67, 120); c.moveTo(58, 111); c.lineTo(76, 111); c.stroke();
+  // tree
+  c.fillStyle = "#6b4226"; c.fillRect(160, 110, 10, 40);
+  c.fillStyle = "#2d6a4f"; c.beginPath(); c.arc(165, 100, 25, 0, Math.PI * 2); c.fill();
+})();
+
+/* 3. RAINBOW */
+(function () {
+  const c = getCtx("art3");
+  c.fillStyle = "#a8dadc"; c.fillRect(0, 0, 200, 200);
+  const colors = ["#e63946", "#f77f00", "#fcbf49", "#2a9d8f", "#4361ee", "#7209b7"];
+  c.lineWidth = 9;
+  colors.forEach((col, i) => {
+    c.strokeStyle = col;
+    c.beginPath(); c.arc(100, 150, 80 - i * 9, Math.PI, 0); c.stroke();
+  });
+  // clouds
+  function cloud(x, y) {
+    c.fillStyle = "#fff"; c.beginPath();
+    c.arc(x, y, 14, 0, Math.PI * 2);
+    c.arc(x + 15, y - 6, 17, 0, Math.PI * 2);
+    c.arc(x + 32, y, 14, 0, Math.PI * 2);
+    c.fill();
+  }
+  cloud(10, 160); cloud(140, 160);
+  c.fillStyle = "#57cc99"; c.fillRect(0, 175, 200, 25);
+})();
+
+/* 4. NIGHT SKY */
+(function () {
+  const c = getCtx("art4");
+  const g = c.createLinearGradient(0, 0, 0, 200);
+  g.addColorStop(0, "#03071e"); g.addColorStop(1, "#370617");
+  c.fillStyle = g; c.fillRect(0, 0, 200, 200);
+  // stars
+  const stars = [[20,20],[50,40],[90,15],[130,35],[170,20],[185,60],[30,80],[70,70],[150,85],[110,60],[15,120],[180,110]];
+  c.fillStyle = "#fff";
+  stars.forEach(([x, y], i) => {
+    c.beginPath(); c.arc(x, y, i % 3 === 0 ? 2 : 1.2, 0, Math.PI * 2); c.fill();
+  });
+  // crescent moon
+  c.fillStyle = "#fefae0"; c.beginPath(); c.arc(100, 70, 30, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#0d0a1f"; c.beginPath(); c.arc(112, 62, 27, 0, Math.PI * 2); c.fill();
+  // hills
+  c.fillStyle = "#10002b";
+  c.beginPath(); c.moveTo(0, 200); c.lineTo(0, 160);
+  c.quadraticCurveTo(50, 120, 100, 160); c.quadraticCurveTo(150, 190, 200, 140);
+  c.lineTo(200, 200); c.closePath(); c.fill();
+})();
+
+/* 5. COLOR SPIRAL */
+(function () {
+  const c = getCtx("art5");
+  c.fillStyle = "#111"; c.fillRect(0, 0, 200, 200);
+  c.lineWidth = 2;
+  let angle = 0, r = 2;
+  for (let i = 0; i < 400; i++) {
+    const x1 = 100 + Math.cos(angle) * r, y1 = 100 + Math.sin(angle) * r;
+    angle += 0.2; r += 0.24;
+    const x2 = 100 + Math.cos(angle) * r, y2 = 100 + Math.sin(angle) * r;
+    c.strokeStyle = "hsl(" + (i * 3) % 360 + ",90%,60%)";
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+  }
+})();
+
+/* 6. FLOWER */
+(function () {
+  const c = getCtx("art6");
+  c.fillStyle = "#e9f5db"; c.fillRect(0, 0, 200, 200);
+  // stem
+  c.strokeStyle = "#2d6a4f"; c.lineWidth = 6;
+  c.beginPath(); c.moveTo(100, 100); c.quadraticCurveTo(110, 150, 100, 200); c.stroke();
+  // leaf
+  c.fillStyle = "#40916c";
+  c.beginPath(); c.ellipse(120, 155, 20, 8, -Math.PI / 6, 0, Math.PI * 2); c.fill();
+  // petals
+  c.fillStyle = "#ff70a6";
+  for (let i = 0; i < 8; i++) {
+    c.save(); c.translate(100, 80); c.rotate(i * Math.PI / 4);
+    c.beginPath(); c.ellipse(0, -30, 12, 26, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  // center
+  c.fillStyle = "#ffd60a"; c.beginPath(); c.arc(100, 80, 18, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#e09f00"; c.beginPath(); c.arc(100, 80, 8, 0, Math.PI * 2); c.fill();
+})();
+
+/* 7. SAILBOAT */
+(function () {
+  const c = getCtx("art7");
+  const sky = c.createLinearGradient(0, 0, 0, 130);
+  sky.addColorStop(0, "#48cae4"); sky.addColorStop(1, "#caf0f8");
+  c.fillStyle = sky; c.fillRect(0, 0, 200, 200);
+  c.fillStyle = "#ffd60a"; c.beginPath(); c.arc(40, 40, 20, 0, Math.PI * 2); c.fill();
+  // sea
+  c.fillStyle = "#0077b6"; c.fillRect(0, 130, 200, 70);
+  c.strokeStyle = "#90e0ef"; c.lineWidth = 2;
+  for (let y = 145; y < 200; y += 16) {
+    for (let x = 0; x < 200; x += 30) {
+      c.beginPath(); c.arc(x + (y % 32 ? 15 : 0), y, 8, Math.PI, 0); c.stroke();
+    }
+  }
+  // hull
+  c.fillStyle = "#6b4226";
+  c.beginPath(); c.moveTo(55, 130); c.lineTo(145, 130); c.lineTo(125, 152); c.lineTo(75, 152); c.closePath(); c.fill();
+  // mast
+  c.strokeStyle = "#333"; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(100, 130); c.lineTo(100, 40); c.stroke();
+  // sails
+  c.fillStyle = "#fff";
+  c.beginPath(); c.moveTo(104, 45); c.lineTo(104, 122); c.lineTo(140, 122); c.closePath(); c.fill();
+  c.fillStyle = "#e63946";
+  c.beginPath(); c.moveTo(96, 55); c.lineTo(96, 122); c.lineTo(65, 122); c.closePath(); c.fill();
+})();
+
+/* 8. ROBOT */
+(function () {
+  const c = getCtx("art8");
+  c.fillStyle = "#2b2d42"; c.fillRect(0, 0, 200, 200);
+  // antenna
+  c.strokeStyle = "#8d99ae"; c.lineWidth = 4;
+  c.beginPath(); c.moveTo(100, 40); c.lineTo(100, 20); c.stroke();
+  c.fillStyle = "#ef233c"; c.beginPath(); c.arc(100, 16, 7, 0, Math.PI * 2); c.fill();
+  // ears
+  c.fillStyle = "#8d99ae"; c.fillRect(30, 80, 12, 40); c.fillRect(158, 80, 12, 40);
+  // head
+  c.fillStyle = "#edf2f4"; c.fillRect(40, 40, 120, 100);
+  c.strokeStyle = "#8d99ae"; c.lineWidth = 3; c.strokeRect(40, 40, 120, 100);
+  // eyes
+  c.fillStyle = "#00b4d8";
+  c.beginPath(); c.arc(75, 78, 15, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.arc(125, 78, 15, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#fff";
+  c.beginPath(); c.arc(79, 74, 5, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.arc(129, 74, 5, 0, Math.PI * 2); c.fill();
+  // mouth
+  c.fillStyle = "#2b2d42"; c.fillRect(65, 108, 70, 18);
+  c.strokeStyle = "#edf2f4"; c.lineWidth = 2;
+  for (let x = 75; x < 135; x += 10) { c.beginPath(); c.moveTo(x, 108); c.lineTo(x, 126); c.stroke(); }
+  // neck and body
+  c.fillStyle = "#8d99ae"; c.fillRect(88, 140, 24, 12);
+  c.fillStyle = "#edf2f4"; c.fillRect(60, 152, 80, 40);
+  c.fillStyle = "#ef233c"; c.beginPath(); c.arc(100, 172, 8, 0, Math.PI * 2); c.fill();
+})();
+</script>
+</body>
+</html>
